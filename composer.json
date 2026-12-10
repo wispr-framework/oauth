@@ -1,0 +1,19 @@
+{
+    "name": "wispr/oauth",
+    "description": "Sign in with GitHub or Google: authorisation code, PKCE, state, and account linking that refuses unverified addresses.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.6",
+        "wispr/core": "^0.1",
+        "wispr/database": "^0.1",
+        "wispr/auth": "^0.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Wispr\\OAuth\\": "src/"
+        }
+    },
+    "minimum-stability": "alpha",
+    "prefer-stable": true
+}
