@@ -19,7 +19,6 @@ if (is_file($autoload)) {
 
     $prefixes = [
         'Wispr\\OAuth\\' => $packageRoot . '/src/',
-        'Wispr\\AuthKit\\' => $workshop . '/packages/auth/src/',
         'Wispr\\Database\\' => $workshop . '/packages/database/src/',
         'Wispr\\' => $workshop . '/src/',
     ];

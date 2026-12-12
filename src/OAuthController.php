@@ -6,7 +6,7 @@ namespace Wispr\OAuth;
 
 use Wispr\Auth\Authenticator;
 use Wispr\Auth\PasswordHasher;
-use Wispr\AuthKit\Accounts;
+use Wispr\Auth\Accounts;
 use Wispr\Database\Connection;
 use Wispr\HttpError;
 use Wispr\Map\Get;
@@ -105,7 +105,7 @@ final class OAuthController
         return Response::redirect($this->afterLogin);
     }
 
-    private function resolve(Identity $identity): \Wispr\AuthKit\Account
+    private function resolve(Identity $identity): \Wispr\Auth\Account
     {
         $link = $this->db->table($this->table)
             ->where('provider', $identity->provider)

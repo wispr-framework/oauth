@@ -6,8 +6,7 @@
     "require": {
         "php": "^8.6",
         "wispr/core": "^0.1",
-        "wispr/database": "^0.1",
-        "wispr/auth": "^0.1"
+        "wispr/database": "^0.1"
     },
     "autoload": {
         "psr-4": {
