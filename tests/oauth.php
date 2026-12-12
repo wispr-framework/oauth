@@ -31,8 +31,13 @@ require __DIR__ . '/bootstrap.php';
 
 final class Row implements Account
 {
-    public function __construct(private int $id, private string $email, private string $name, private string $hash)
-    {
+    public function __construct(
+        private int $id,
+        private string $email,
+        private string $name,
+        private string $hash,
+        private ?string $verifiedAt = null,
+    ) {
     }
 
     public function id(): int
@@ -58,6 +63,11 @@ final class Row implements Account
     public function name(): string
     {
         return $this->name;
+    }
+
+    public function emailVerifiedAt(): ?string
+    {
+        return $this->verifiedAt;
     }
 }
 
@@ -91,6 +101,14 @@ final class Store implements Accounts
     public function updatePassword(User $user, string $passwordHash): void
     {
         $this->db->table('users')->where('id', (int) $user->id())->update(['password_hash' => $passwordHash]);
+    }
+
+    public function markEmailVerified(int|string $id): void
+    {
+        $this->db->table('users')
+            ->where('id', (int) $id)
+            ->where('email_verified_at', null)
+            ->update(['email_verified_at' => gmdate('Y-m-d H:i:s')]);
     }
 
     /** @param array<string, mixed> $row */
