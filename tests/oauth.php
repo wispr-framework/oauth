@@ -91,7 +91,9 @@ final class Store implements Accounts
         return $row === null ? null : self::map($row);
     }
 
-    public function create(string $email, string $name, string $passwordHash): Account
+    // The interface grew a public name when lists started having an address of their own:
+    // a fake that does not follow is a fake that stops compiling, loudly, which is fair.
+    public function create(string $email, string $name, string $passwordHash, ?string $publicName = null): Account
     {
         $id = $this->db->table('users')->insert(['email' => $email, 'name' => $name, 'password_hash' => $passwordHash]);
 
